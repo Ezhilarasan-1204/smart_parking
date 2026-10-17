@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14263D">
+  <title>SmartPark - Smart Parking Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ Top navigation ============ -->
+  <header class="navbar no-print">
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="SmartPark home">
+        <svg class="logo" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="37" height="37" rx="10" fill="none" stroke="#B89A5A" stroke-width="2.5"/>
+          <path d="M14 29V11h7.2a5.8 5.8 0 0 1 0 11.6H14" fill="none" stroke="#B89A5A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="29" cy="29" r="2.6" fill="#B89A5A"/>
+        </svg>
+        <span class="brand-name">Smart<span>Park</span></span>
+      </a>
+
+      <button id="navToggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav aria-label="Main">
+        <ul id="navLinks" class="nav-links">
+          <li><a href="#home" data-view="home">Home</a></li>
+          <li><a href="#dashboard" data-view="dashboard">Dashboard</a></li>
+          <li><a href="#navigation" data-view="navigation">Navigation</a></li>
+          <li><a href="#billing" data-view="billing">Pricing &amp; Billing</a></li>
+          <li><a href="#history" data-view="history">Parking History</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div id="connBanner" class="conn-banner no-print" role="alert" hidden>
+    Cannot reach the SmartPark server. Start it with <code>python app.py</code> in the backend folder; this page reconnects automatically.
+  </div>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ================= HOME ================= -->
+    <div id="view-home" class="view" hidden>
+      <div class="intro">
+        <h1>Welcome to SmartPark</h1>
+        <p>Check live parking availability, park or release a vehicle, and register new vehicles.</p>
+      </div>
+
+      <!-- Section 1: Parking Availability -->
+      <section class="panel" aria-labelledby="h-availability">
+        <div class="panel-head">
+          <h2 id="h-availability">Parking Availability</h2>
+          <button class="btn btn-outline btn-sm" type="button" id="refreshAvailability" onclick="loadSlots(true)">Refresh</button>
+        </div>
+        <div id="availSummary" class="summary-cards"></div>
+        <ul class="legend" aria-label="Legend">
+          <li><i class="swatch free"></i> Available</li>
+          <li><i class="swatch busy"></i> Occupied</li>
+        </ul>
+        <div id="availSlots" aria-live="polite"></div>
+      </section>
+
+      <!-- Section 2: Vehicle Entry / Exit -->
+      <section class="panel" aria-labelledby="h-entry">
+        <h2 id="h-entry">Vehicle Entry / Exit</h2>
+        <div class="form-row">
+          <div class="field grow">
+            <label for="parkVehicleNo">Vehicle registration number</label>
+            <input id="parkVehicleNo" placeholder="e.g. TN01AB1234" autocomplete="off" maxlength="20">
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" type="button" id="parkBtn" onclick="parkVehicle()">Park Vehicle</button>
+            <button class="btn btn-danger" type="button" id="exitBtn" onclick="exitVehicle()">Exit Vehicle</button>
+          </div>
+        </div>
+        <p id="msg" class="message" role="status" hidden></p>
+        <div id="opResult"></div>
+      </section>
+
+      <!-- Section 3: Register Vehicle -->
+      <section class="panel" aria-labelledby="h-register">
+        <h2 id="h-register">Register Vehicle</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="vOwner">Owner name</label>
+            <input id="vOwner" placeholder="Full name" autocomplete="off" maxlength="100">
+          </div>
+          <div class="field">
+            <label for="vNo">Vehicle number</label>
+            <input id="vNo" placeholder="e.g. TN01AB1234" autocomplete="off" maxlength="20">
+          </div>
+          <div class="field">
+            <label for="vType">Vehicle type</label>
+            <select id="vType"><option>Bike</option><option>Car</option><option>Cycle</option></select>
+          </div>
+          <div class="field end">
+            <button class="btn btn-primary" type="button" id="saveVehicleBtn" onclick="addVehicle()">Save Vehicle</button>
+          </div>
+        </div>
+        <p id="regMsg" class="message" role="status" hidden></p>
+      </section>
+    </div>
+
+    <!-- ================= DASHBOARD ================= -->
+    <div id="view-dashboard" class="view" hidden>
+      <div class="page-title">
+        <h1>Dashboard</h1>
+        <button class="btn btn-outline btn-sm" type="button" onclick="loadStats(true)">Refresh</button>
+      </div>
+      <div id="dashStats" aria-live="polite"></div>
+    </div>
+
+    <!-- ================= NAVIGATION ================= -->
+    <div id="view-navigation" class="view" hidden>
+      <div class="page-title">
+        <h1>Parking Navigation</h1>
+        <button class="btn btn-outline btn-sm" type="button" onclick="loadSlots(true)">Refresh map</button>
+      </div>
+
+      <section class="panel" aria-labelledby="h-find">
+        <h2 id="h-find">Find a parked vehicle</h2>
+        <div class="form-row">
+          <div class="field grow">
+            <label for="locateNo">Vehicle registration number</label>
+            <input id="locateNo" placeholder="e.g. TN01AB1234" autocomplete="off" maxlength="20">
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" type="button" id="locateBtn" onclick="locateVehicle()">Show route</button>
+            <button class="btn btn-outline" type="button" onclick="clearRoute()">Clear</button>
+          </div>
+        </div>
+        <p id="locateMsg" class="message" role="status" hidden></p>
+      </section>
+
+      <section class="panel" aria-labelledby="h-map">
+        <h2 id="h-map">Parking floor map</h2>
+        <p id="routeInfo" class="route-info">Search for a parked vehicle to see the route from the entrance to its slot.</p>
+        <ul class="legend" aria-label="Legend">
+          <li><i class="swatch free"></i> Available</li>
+          <li><i class="swatch busy"></i> Occupied</li>
+          <li><i class="swatch route"></i> Assigned slot and route</li>
+        </ul>
+        <div class="map-wrap"><div id="map" class="map" aria-live="polite"></div></div>
+        <p class="hint">This is a schematic floor plan of the parking area, not GPS navigation. Slot positions come from the zone, row and column values stored for each slot in the database.</p>
+      </section>
+    </div>
+
+    <!-- ================= PRICING & BILLING ================= -->
+    <div id="view-billing" class="view" hidden>
+      <div class="page-title"><h1>Pricing &amp; Billing</h1></div>
+
+      <section class="panel no-print" aria-labelledby="h-rates">
+        <h2 id="h-rates">Parking rates</h2>
+        <div id="ratesBox" aria-live="polite"></div>
+        <h3 class="sub">How the fee is calculated</h3>
+        <ul class="rules">
+          <li>Duration is the time between entry and exit.</li>
+          <li>Any started hour is charged as a full hour (61 minutes is charged as 2 hours).</li>
+          <li>The minimum charge is one hour.</li>
+          <li>Fee = first-hour rate + additional-hour rate for every extra hour.</li>
+          <li>One day (24 hours) never costs more than the daily maximum.</li>
+          <li>Changed rates apply only to vehicles that exit afterwards; issued receipts keep their original rates.</li>
+        </ul>
+        <p id="rateMsg" class="message" role="status" hidden></p>
+      </section>
+
+      <section class="panel no-print" aria-labelledby="h-bills">
+        <div class="panel-head">
+          <h2 id="h-bills">Completed sessions and receipts</h2>
+          <button class="btn btn-outline btn-sm" type="button" onclick="loadBills(true)">Refresh</button>
+        </div>
+        <div class="form-row">
+          <div class="field grow">
+            <label for="bVehicle">Search vehicle number</label>
+            <input id="bVehicle" placeholder="e.g. TN01" autocomplete="off">
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" type="button" onclick="loadBills(true)">Search</button>
+          </div>
+        </div>
+        <div id="billsBox" aria-live="polite"></div>
+      </section>
+
+      <section id="receiptPanel" class="panel receipt-panel" aria-labelledby="h-receipt" hidden>
+        <h2 id="h-receipt" class="no-print">Parking receipt</h2>
+        <div id="receiptBody"></div>
+        <div class="actions center no-print">
+          <button class="btn btn-primary" type="button" onclick="window.print()">Print receipt</button>
+          <button class="btn btn-outline" type="button" onclick="closeReceipt()">Close</button>
+        </div>
+        <p id="payMsg" class="message no-print" role="status" hidden></p>
+      </section>
+    </div>
+
+    <!-- ================= PARKING HISTORY ================= -->
+    <div id="view-history" class="view" hidden>
+      <div class="page-title">
+        <h1>Parking History</h1>
+        <button class="btn btn-outline btn-sm" type="button" onclick="loadRecords(true)">Refresh</button>
+      </div>
+      <section class="panel" aria-label="Parking records">
+        <div class="form-grid filters">
+          <div class="field">
+            <label for="fVehicle">Vehicle number</label>
+            <input id="fVehicle" placeholder="Search" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="fType">Vehicle type</label>
+            <select id="fType"><option value="">All types</option><option>Bike</option><option>Car</option><option>Cycle</option></select>
+          </div>
+          <div class="field">
+            <label for="fDate">Entry date</label>
+            <input id="fDate" type="date">
+          </div>
+          <div class="field">
+            <label for="fStatus">Status</label>
+            <select id="fStatus"><option value="">All</option><option value="Parked">Currently parked</option><option value="Exited">Exited</option></select>
+          </div>
+          <div class="field end actions">
+            <button class="btn btn-primary" type="button" onclick="loadRecords(true)">Search</button>
+            <button class="btn btn-outline" type="button" onclick="clearFilters()">Clear</button>
+          </div>
+        </div>
+        <div id="historyBox" aria-live="polite"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <footer class="footer no-print">SmartPark &middot; Smart Parking Management System</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
