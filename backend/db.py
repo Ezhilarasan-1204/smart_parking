@@ -3,20 +3,20 @@ from contextlib import contextmanager
 import mysql.connector
 
 # Change the password here, OR set the DB_PASSWORD environment variable
-# (better, because then the password is not written inside your code).
+# (better, because then the password is not written inside 
 
 DB_CONFIG = {
     "host": os.environ["DB_HOST"],
-    "port": int(os.environ.get("DB_PORT", "3306")),
+    "port": int(os.environ.get("DB_PORT", "14001")),
     "user": os.environ["DB_USER"],
     "password": os.environ["DB_PASSWORD"],
-    "database": os.environ["DB_NAME"],
+    "database": os.environ.get("DB_NAME", "defaultdb"),
+    "ssl_disabled": False,
 }
-
-
 
 def get_connection():
     return mysql.connector.connect(**DB_CONFIG)
+
 
 
 def run_query(sql, params=(), fetch=False):
