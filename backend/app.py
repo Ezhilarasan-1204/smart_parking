@@ -490,7 +490,7 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     import os
 
-    port = int(os.environ.get("PORT", "3000"))
+    port = int(os.environ.get("PORT", "8080"))
     server = ThreadingHTTPServer(("0.0.0.0", port), Handler)
     print(f"Server running on port {port}")
     server.serve_forever()
