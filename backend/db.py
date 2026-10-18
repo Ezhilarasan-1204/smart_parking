@@ -4,12 +4,15 @@ import mysql.connector
 
 # Change the password here, OR set the DB_PASSWORD environment variable
 # (better, because then the password is not written inside your code).
+
 DB_CONFIG = {
-    "host": os.environ.get("DB_HOST",),
-    "user": os.environ.get("DB_USER", "root"),
-    "password": os.environ.get("DB_PASSWORD"),   
-    "database": os.environ.get("DB_NAME", "parking_db"),
+    "host": os.environ["DB_HOST"],
+    "port": int(os.environ.get("DB_PORT", "3306")),
+    "user": os.environ["DB_USER"],
+    "password": os.environ["DB_PASSWORD"],
+    "database": os.environ["DB_NAME"],
 }
+
 
 
 def get_connection():
