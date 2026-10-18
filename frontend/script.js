@@ -2,7 +2,7 @@
    SmartPark - frontend logic
    Every number and table on screen comes from the backend (MySQL).
    ===================================================================== */
-const API = 'http://localhost:3000/api';
+const API = 'https://smart-parking-3ru2.onrender.com/api';
 const VIEWS = ['home', 'dashboard', 'navigation', 'billing', 'history'];
 const TITLES = { home: 'Home', dashboard: 'Dashboard', navigation: 'Navigation', billing: 'Pricing & Billing', history: 'Parking History' };
 const RUPEE = '\u20B9';
