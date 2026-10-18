@@ -486,7 +486,11 @@ class Handler(BaseHTTPRequestHandler):
         self.send_json(200, {})
 
 
+
 if __name__ == "__main__":
-    server = ThreadingHTTPServer(("localhost", 3000), Handler)
-    print("Server running on http://localhost:3000")
+    import os
+
+    port = int(os.environ.get("PORT", "3000"))
+    server = ThreadingHTTPServer(("0.0.0.0", port), Handler)
+    print(f"Server running on port {port}")
     server.serve_forever()
