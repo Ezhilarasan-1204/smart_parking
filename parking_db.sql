@@ -1,6 +1,4 @@
-DROP DATABASE IF EXISTS parking_db;
-CREATE DATABASE parking_db;
-USE parking_db;
+USE defaultdb;
 
 CREATE TABLE vehicles (
   vehicle_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -41,7 +39,7 @@ INSERT INTO vehicles (vehicle_no, owner_name, vehicle_type) VALUES
 -- Run this ONCE (it is safe to run again) on your existing parking_db.
 -- Your existing vehicles and parking records are kept.
 -- =====================================================================
-USE parking_db;
+USE defaultdb;
 
 -- ---------------------------------------------------------------------
 -- 1. Normalise old vehicle numbers (upper case, no spaces or hyphens).
