@@ -7,9 +7,9 @@ import mysql.connector
 
 DB_CONFIG = {
     "host": os.environ["DB_HOST"],
-    "port": int(os.environ.get("DB_PORT", "14001")),
+    "port": int(os.environ.get("DB_PORT", "3306")),
     "user": os.environ["DB_USER"],
-    "password": os.environ["DB_PASSWORD","ezhil1204"],
+    "password": os.environ["DB_PASSWORD"],
     "database": os.environ.get("DB_NAME", "defaultdb"),
     "ssl_disabled": False,
 }
