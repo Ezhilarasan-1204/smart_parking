@@ -9,7 +9,7 @@ DB_CONFIG = {
     "host": os.environ["DB_HOST"],
     "port": int(os.environ.get("DB_PORT", "14001")),
     "user": os.environ["DB_USER"],
-    "password": os.environ["DB_PASSWORD"],
+    "password": os.environ["DB_PASSWORD","ezhil1204"],
     "database": os.environ.get("DB_NAME", "defaultdb"),
     "ssl_disabled": False,
 }
