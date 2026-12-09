@@ -4,13 +4,13 @@ CREATE TABLE vehicles (
   vehicle_id INT AUTO_INCREMENT PRIMARY KEY,
   vehicle_no VARCHAR(20) NOT NULL UNIQUE,
   owner_name VARCHAR(100) NOT NULL,
-  vehicle_type ENUM('Bike','Car','Cycle') NOT NULL
+  vehicle_type ENUM('Bike','Car','van') NOT NULL
 );
 
 CREATE TABLE parking_slots (
   slot_id INT AUTO_INCREMENT PRIMARY KEY,
   slot_name VARCHAR(10) NOT NULL UNIQUE,
-  slot_type ENUM('Bike','Car','Cycle') NOT NULL,
+  slot_type ENUM('Bike','Car','van') NOT NULL,
   is_occupied BOOLEAN DEFAULT FALSE
 );
 
@@ -28,7 +28,7 @@ CREATE TABLE parking_records (
 INSERT INTO parking_slots (slot_name, slot_type) VALUES
 ('B1','Bike'),('B2','Bike'),('B3','Bike'),
 ('C1','Car'),('C2','Car'),
-('S1','Cycle'),('S2','Cycle');
+('S1','van'),('S2','van');
 
 INSERT INTO vehicles (vehicle_no, owner_name, vehicle_type) VALUES
 ('TN01AB1234','Arun Kumar','Bike'),
@@ -64,7 +64,7 @@ CREATE TABLE IF NOT EXISTS parking_rates (
 INSERT IGNORE INTO parking_rates (vehicle_type, first_hour_rate, additional_hour_rate, daily_rate) VALUES
 ('Bike',  10.00,  5.00,  50.00),
 ('Car',   20.00, 10.00, 150.00),
-('Cycle',  5.00,  2.00,  20.00);
+('van',  7.00,  2.00,  20.00);
 
 -- ---------------------------------------------------------------------
 -- 3. parking_slots: add zone / row / column (position on the map)
