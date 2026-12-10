@@ -7,11 +7,14 @@ import mysql.connector
 
 DB_CONFIG = {
     "host": os.environ["DB_HOST"],
-    "port": int(os.environ.get("DB_PORT", "3306")),
+    "port": int(os.environ.get("DB_PORT", "4000")),
     "user": os.environ["DB_USER"],
     "password": os.environ["DB_PASSWORD"],
-    "database": os.environ.get("DB_NAME", "defaultdb"),
+    "database": os.environ.get("DB_NAME", "parking_db"),
     "ssl_disabled": False,
+    "ssl_verify_cert": True,
+    "ssl_verify_identity": True,
+    "ssl_ca": "/etc/ssl/certs/ca-certificates.crt",
 }
 
 def get_connection():
